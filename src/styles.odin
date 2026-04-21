@@ -1,4 +1,4 @@
-package lib_ansi
+package ansi_src
 
 import "core:fmt"
 import "core:strings"
@@ -14,8 +14,7 @@ AS_RGB :: ";2"
 AS_PALETTE :: ";5"
 
 
-@(private)
-AnsiStyleCode :: enum {
+Ansi_Style_Code :: enum {
 	Reset             = 0,
 	Bold              = 1,
 	Dim               = 2,
@@ -57,27 +56,23 @@ AnsiStyleCode :: enum {
 	On_Bright_White   = 107,
 }
 
-@(private)
 Color_Type :: enum {
 	Color      = 38,
 	Background = 48,
 }
 
-@(private)
 Rgb_Color :: struct {
 	value: [3]u8,
 	type:  Color_Type,
 }
 
-@(private)
 Palette_Color :: struct {
 	value: u8,
 	type:  Color_Type,
 }
 
-@(private)
 Style :: union {
-	AnsiStyleCode,
+	Ansi_Style_Code,
 	Rgb_Color,
 	Palette_Color,
 }
@@ -97,7 +92,7 @@ text :: proc(value: string, args: ..Style, allocator := context.allocator) -> st
 		}
 
 		switch v in arg {
-		case AnsiStyleCode:
+		case Ansi_Style_Code:
 			strings.write_int(&builder, int(v))
 		case Rgb_Color:
 			strings.write_int(&builder, int(v.type))
