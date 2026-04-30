@@ -14,7 +14,7 @@ AS_RGB :: ";2"
 AS_PALETTE :: ";5"
 
 
-Ansi_Style_Code :: enum {
+Onsi_Style_Code :: enum {
 	Reset             = 0,
 	Bold              = 1,
 	Dim               = 2,
@@ -72,7 +72,7 @@ Palette_Color :: struct {
 }
 
 Style :: union {
-	Ansi_Style_Code,
+	Onsi_Style_Code,
 	Rgb_Color,
 	Palette_Color,
 }
@@ -92,7 +92,7 @@ text :: proc(value: string, args: ..Style, allocator := context.allocator) -> st
 		}
 
 		switch v in arg {
-		case Ansi_Style_Code:
+		case Onsi_Style_Code:
 			strings.write_int(&builder, int(v))
 		case Rgb_Color:
 			strings.write_int(&builder, int(v.type))

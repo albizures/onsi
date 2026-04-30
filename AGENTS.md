@@ -1,4 +1,4 @@
-# Agent Guidelines for `odinson/ansi`
+# Agent Guidelines for `onsi`
 
 Welcome, autonomous agent! This document contains essential instructions and
 repository conventions for modifying and interacting with this codebase. Please
@@ -66,7 +66,7 @@ dependencies, though `ols.json` primarily configures the language server.
 - **Enum Members / Constants**: Use `Pascal_Case_With_Underscores` or
   `PascalCase`. (e.g., `Invalid_Token`, `Expect_Comma`).
 - **Packages**: Package names should be lowercase and generally one word (e.g.,
-  `package ansi`).
+  `package onsi`).
 
 ### Formatting & Syntax
 
