@@ -1,4 +1,4 @@
-package ansi_src
+package onsi_src
 
 import "core:fmt"
 import "core:strings"
